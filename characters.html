@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Персонажи | Ведьмак 3</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Специальные стили для страницы персонажей */
+        .characters-hero {
+            text-align: center;
+            padding: 100px 0 70px;
+            background: linear-gradient(rgba(20, 16, 12, 0.9), rgba(30, 25, 20, 0.8));
+            border-bottom: 2px solid #a47c3a;
+            margin-bottom: 60px;
+        }
+        
+        .characters-hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .characters-hero p {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #d4af37;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        /* Сетка персонажей */
+        .characters-container {
+            padding: 40px 0 80px;
+            background-color: rgba(15, 13, 10, 0.8);
+        }
+        
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .character-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 400px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .character-card:hover .character-image {
+            transform: scale(1.1);
+        }
+        
+        .character-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+            color: white;
+            padding: 30px 25px 25px;
+            transform: translateY(100px);
+            transition: transform 0.5s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+        
+        .character-card:hover .character-overlay {
+            transform: translateY(0);
+        }
+        
+        .character-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+        }
+        
+        .character-role {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            display: block;
+            font-style: italic;
+        }
+        
+        .character-description {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 300;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.1s;
+            margin-bottom: 20px;
+            max-height: 120px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .character-card:hover .character-description {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Полоса прокрутки для описания */
+        .character-description::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .character-description::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+        }
+        
+        .character-description::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 2px;
+        }
+        
+        .character-details {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease 0.2s;
+        }
+        
+        .character-card:hover .character-details {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .detail-item {
+            background-color: rgba(90, 57, 33, 0.4);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .detail-item i {
+            color: #d4af37;
+            font-size: 0.9rem;
+        }
+        
+        /* Категории персонажей */
+        .character-category {
+            margin-bottom: 60px;
+        }
+        
+        .category-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.2rem;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #a47c3a;
+            text-align: center;
+        }
+        
+        /* Адаптивность для персонажей */
+        @media (max-width: 992px) {
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 30px;
+            }
+            
+            .characters-hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .characters-hero p {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .characters-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 25px;
+            }
+            
+            .character-card {
+                height: 350px;
+            }
+            
+            .characters-hero {
+                padding: 80px 0 50px;
+            }
+            
+            .characters-hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .category-title {
+                font-size: 1.9rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .characters-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+            
+            .character-card {
+                height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <img src="images/лого.png" alt="Логотип Ведьмак 3" class="logo-icon">
+                    <span class="logo-text">Ведьмак 3: Дикая Охота</span>
+                </a>
+                <ul class="nav-list">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="characters.html" class="active"><i class="fas fa-users"></i> Персонажи</a></li>
+                    <li><a href="world.html"><i class="fas fa-map-marked-alt"></i> Мир</a></li>
+                    <li><a href="creatures.html"><i class="fas fa-dragon"></i> Существа</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой-секция для персонажей -->
+    <section class="characters-hero">
+        <div class="container">
+            <h1>Легенды континента</h1>
+            <p>Герои и злодеи эпической саги. Наведите курсор на персонажа, чтобы узнать подробности.</p>
+        </div>
+    </section>
+
+    <!-- Основные персонажи -->
+    <section class="characters-container">
+        <div class="container">
+            <div class="character-category">
+                <h2 class="category-title">Главные герои</h2>
+                <div class="characters-grid">
+                    <!-- Геральт -->
+                    <div class="character-card">
+                        <img src="images/geralt.webp" alt="Геральт из Ривии" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Геральт из Ривии</h3>
+                            <span class="character-role">Ведьмак Школы Волка</span>
+                            <p class="character-description">
+                                Мутант и наёмный убийца чудовищ. Обладает сверхчеловеческими рефлексами, силой и скоростью благодаря мутациям. 
+                                Ищет свою приёмную дочь Цири, которая находится в опасности от Дикой Охоты. Мастер двух мечей: стального для людей, серебряного для монстров.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-crosshairs"></i> Два меча
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-magic"></i> Знаки
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-home"></i> Каэр Морхен
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Цири -->
+                    <div class="character-card">
+                        <img src="images/ciri.webp" alt="Цирилла" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Цирилла Фиона Элен Рианнон</h3>
+                            <span class="character-role">Дитя Предназначения, Львица Цинтры</span>
+                            <p class="character-description">
+                                Приемная дочь Геральта и Йеннифер, последняя наследница Цинтры. Обладает древней силой крови, позволяющей перемещаться между мирами и временами. 
+                                Её способности делают её главной целью Дикой Охоты. Обучена бою в школе Волка и владеет уникальным стилем с телепортацией.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-bolt"></i> Древняя кровь
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-sword"></i> Меч
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-crown"></i> Наследница
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Йеннифер -->
+                    <div class="character-card">
+                        <img src="images/yennefer.webp" alt="Йеннифер из Венгерберга" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Йеннифер из Венгерберга</h3>
+                            <span class="character-role">Чародейка, советник короля</span>
+                            <p class="character-description">
+                                Мощная чародейка, любовный интерес Геральта и фактическая мать Цири. Обладает сильным характером, независима и целеустремлённа. 
+                                Член Совета Чародеев и советник короля Темерии. Использует сложные магические заклинания и обладает глубокими знаниями в политике магов.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-hat-wizard"></i> Чародейка
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-gem"></i> Магия
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-heart"></i> Геральт
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Второстепенные персонажи -->
+            <div class="character-category">
+                <h2 class="category-title">Союзники и друзья</h2>
+                <div class="characters-grid">
+                    <!-- Трисс -->
+                    <div class="character-card">
+                        <img src="images/triss.webp" alt="Трисс Меригольд" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Трисс Меригольд</h3>
+                            <span class="character-role">Чародейка, "Четырнадцатая с холма"</span>
+                            <p class="character-description">
+                                Подруга Геральта и одна из самых молодых членов Совета Чародеев. Получила прозвище "Четырнадцатая с холма" после битвы при Соддене. 
+                                Специализируется на целительной магии. Помогает Геральту в поисках Цири и играет важную роль в политике Северных королевств.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-heartbeat"></i> Целительница
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-fire"></i> Пиромантка
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-user-friends"></i> Союзница
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Лютик -->
+                    <div class="character-card">
+                        <img src="images/dandelion.webp" alt="Лютик (Яскьер)" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Лютик (Яскьер)</h3>
+                            <span class="character-role">Бард, лучший друг Геральта</span>
+                            <p class="character-description">
+                                Талантливый бард, автор знаменитых баллад о подвигах Геральта. Несмотря на трусливый характер, всегда готов помочь другу. 
+                                Владелец таверны "Кабанья голова" в Новиграде. Его песни и стихи сделали Геральта знаменитым по всему континенту.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-music"></i> Бард
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-pen-fancy"></i> Поэт
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-guitar"></i> Лютня
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Антагонисты -->
+            <div class="character-category">
+                <h2 class="category-title">Противники и злодеи</h2>
+                <div class="characters-grid">
+                    <!-- Эредин -->
+                    <div class="character-card">
+                        <img src="images/eredin.webp" alt="Эредин Бреакк Глас" class="character-image">
+                        <div class="character-overlay">
+                            <h3 class="character-name">Эредин Бреакк Глас</h3>
+                            <span class="character-role">Король Дикой Охоты</span>
+                            <p class="character-description">
+                                Лидер Дикой Охоты, эльф из другого мира. Ищет Цири, чтобы использовать её силу Древней крови для спасения своего народа. 
+                                Безжалостный воин и стратег, командует армией призрачных всадников. Его появление предвещает смерть и разрушение.
+                            </p>
+                            <div class="character-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-horse"></i> Всадник
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-crown"></i> Король
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-snowflake"></i> Эльф
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Фанатский сайт по вселенной «Ведьмака». Все права принадлежат CD Projekt Red.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-steam"></i></a>
+            </div>
+            <p class="copyright">©2025 Мир Ведьмака</p>
+        </div>
+    </footer>
+
+    <a href="#" class="to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <script src="script.js"></script>
+    <script>
+        // Дополнительный скрипт для плавного появления карточек
+        document.addEventListener('DOMContentLoaded', function() {
+            const characterCards = document.querySelectorAll('.character-card');
+            
+            // Эффект появления при загрузке
+            characterCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Эффект при наведении для всех карточек
+            characterCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.zIndex = '10';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.zIndex = '1';
+                });
+            });
+            
+            // Обновляем кнопку "Наверх"
+            const toTopButton = document.querySelector('.to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 500) {
+                    toTopButton.classList.add('visible');
+                } else {
+                    toTopButton.classList.remove('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

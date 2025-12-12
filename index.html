@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ведьмак 3: Дикая Охота</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Шапка сайта с навигацией -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <!-- Логотип Ведьмака -->
+                <a href="index.html" class="logo">
+                    <img src="images/лого.png" alt="Логотип Ведьмак 3" class="logo-icon">
+                    <span class="logo-text">Ведьмак 3: Дикая Охота</span>
+                </a>
+                <ul class="nav-list">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                    <li><a href="characters.html"><i class="fas fa-users"></i> Персонажи</a></li>
+                    <li><a href="world.html"><i class="fas fa-map-marked-alt"></i> Мир</a></li>
+                    <li><a href="creatures.html"><i class="fas fa-dragon"></i> Существа</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Новый вводный блок -->
+    <section class="intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h1 class="intro-title">Фанатский архив "Ведьмак 3"</h1>
+                    <p class="intro-subtitle">Добро пожаловать в самый полный справочник по миру Геральта из Ривии</p>
+                    
+                    <!-- ТОЛЬКО ТРИ ЦЕНТРАЛЬНЫХ БЛОКА -->
+                    <div class="intro-features">
+                        <div class="feature-item">
+                            <i class="fas fa-trophy"></i>
+                            <h3>Награды игры</h3>
+                            <ul>
+                                <li>Игра года 2015</li>
+                                <li>Лучшая RPG</li>
+                                <li>Лучший сюжет</li>
+                                <li>250+ наград</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-clock"></i>
+                            <h3>Статистика</h3>
+                            <ul>
+                                <li>100+ часов геймплея</li>
+                                <li>36 разных концовок</li>
+                                <li>40 типов монстров</li>
+                                <li>4 дополнения</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-gamepad"></i>
+                            <h3>Последние обновления</h3>
+                            <p>The Witcher 3: Wild Hunt - Complete Edition с улучшенной графикой для нового поколения консолей и ПК.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="intro-description">
+                        <p>Этот сайт создан фанатами для фанатов. Здесь вы найдёте всё о третьей части культовой RPG от CD Projekt Red - от тактик боя с монстрами до анализа моральных выборов, определяющих судьбы целых королевств.</p>
+                        <p>Используйте навигацию выше, чтобы исследовать вселенную Ведьмака.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция с локальным видео -->
+    <section id="trailer" class="trailer-section">
+        <div class="container">
+            <h2><i class="fas fa-film"></i> Фанатский трейлер</h2>
+            <p class="section-description">Станьте свидетелем кульминации истории Геральта из Ривии в этом эпическом трейлере.</p>
+            
+            <!-- Контейнер для локального видео - УПРОЩЕННЫЙ ВАРИАНТ -->
+            <div class="video-container">
+                <video class="custom-video" controls controlsList="nodownload">
+                    <source src="video/Итоговое.mp4" type="video/mp4">
+                    Ваш браузер не поддерживает видео тег.
+                </video>
+            </div>
+            
+
+            <!-- Информация о видео -->
+            <div class="video-info">
+                <div class="video-stats">
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>Длительность: 1:25</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Просмотров: <span id="videoViews">0</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Быстрые ссылки на разделы -->
+    <section class="quick-links">
+        <div class="container">
+            <h2><i class="fas fa-compass"></i> Исследуйте вселенную</h2>
+            <div class="links-grid">
+                <a href="characters.html" class="link-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Персонажи</h3>
+                    <p>Познакомьтесь с героями саги</p>
+                </a>
+                <a href="world.html" class="link-card">
+                    <i class="fas fa-map"></i>
+                    <h3>Мир</h3>
+                    <p>Исследуйте королевства Севера</p>
+                </a>
+                <a href="creatures.html" class="link-card">
+                    <i class="fas fa-dragon"></i>
+                    <h3>Существа</h3>
+                    <p>Встретьте чудовищ и монстров</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <p>Фанатский сайт по вселенной «Ведьмака». Все права принадлежат CD Projekt Red.</p>
+            <p>Трейлер и материалы игры используются в ознакомительных целях.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-discord"></i></a>
+                <a href="#"><i class="fab fa-steam"></i></a>
+            </div>
+            <p class="copyright">© 2025 Мир Ведьмака</p>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <a href="#" class="to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <script src="script.js"></script>
+    <script>
+        // Скрипт для работы с локальным видео (упрощенный)
+        document.addEventListener('DOMContentLoaded', function() {
+            const video = document.querySelector('.custom-video');
+            const videoDuration = document.getElementById('videoDuration');
+            const videoViews = document.getElementById('videoViews');
+            
+            // Форматирование времени (секунды в мм:сс)
+            function formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            }
+            
+            // Обновление информации о видео
+            if (video) {
+                video.addEventListener('loadedmetadata', function() {
+                    if (videoDuration) {
+                        videoDuration.textContent = formatTime(video.duration);
+                    }
+                });
+                
+                // Счетчик просмотров
+                video.addEventListener('play', function() {
+                    if (video.currentTime === 0) {
+                        let views = parseInt(localStorage.getItem('videoViews') || '0');
+                        views++;
+                        localStorage.setItem('videoViews', views);
+                        if (videoViews) {
+                            videoViews.textContent = views;
+                        }
+                    }
+                });
+            }
+            
+            // Загружаем счетчик просмотров из localStorage
+            if (videoViews) {
+                const views = localStorage.getItem('videoViews') || '0';
+                videoViews.textContent = views;
+            }
+            
+            // Устанавливаем дату добавления
+            const videoDate = document.getElementById('videoDate');
+            if (videoDate) {
+                const today = new Date();
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                videoDate.textContent = today.toLocaleDateString('ru-RU', options);
+            }
+        });
+    </script>
+</body>
+</html>
